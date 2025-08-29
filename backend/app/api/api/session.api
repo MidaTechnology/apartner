@@ -1,0 +1,10 @@
+syntax = "v1"
+
+type SessionLoginReq {
+    Email string `json:"email"`
+    VerificationCode string `json:"verification_code"`
+}
+
+type SessionLoginResp {
+    AccessToken string `json:"access_token"`
+}

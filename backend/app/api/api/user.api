@@ -1,0 +1,45 @@
+syntax = "v1"
+
+type User {
+    Id       int64  `json:"id"`
+    Email    string `json:"email"`
+    Name     string `json:"name"`
+    Gender   int64  `json:"gender"`
+    Avatar   string `json:"avatar"`
+    Bio      string `json:"bio"`
+    Region   string `json:"region"`
+    Labels   []string `json:"labels"`
+}
+
+type UserReq {
+    ID int64 `form:"id, optional"`
+}
+
+type UserResp {
+    User *User `json:"user"`
+}
+
+type UpdateUserReq {
+    Email   *string `json:"email, optional"`
+    Name    *string `json:"name, optional"`
+    Gender  *int64  `json:"gender, optional"`
+    Avatar  *string `json:"avatar, optional"`
+    Bio     *string `json:"bio, optional"`
+    Region  *string `json:"region, optional"`
+    Labels  []string `json:"labels, optional"`
+}
+
+type UpdateUserResp {
+    User *User `json:"user"`
+}
+
+type UploadUserFileReq {}
+
+type UploadUserFileResp {
+    URLs []string `json:"urls"`
+}
+type WhisperReq {}
+
+type WhisperResp {
+    Text string `json:"text"`
+}

@@ -1,0 +1,133 @@
+{
+	"pages": [
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "我的活动",
+				"navigationBarBackgroundColor": "#ffffff",
+				"navigationBarTextStyle": "black",
+				"backgroundColor": "#f8f9fa",
+				"enablePullDownRefresh": true,
+				"onReachBottomDistance": 50
+			}
+		},
+		{
+			"path" : "pages/session/login",
+			"style" : {
+				"navigationBarTitleText" : "登录",
+				"navigationStyle": "custom",
+				"backgroundColor": "#667eea"
+			}
+		},
+		{
+			"path" : "pages/user/user",
+			"style" : {
+				"navigationBarTitleText" : "个人中心",
+				"navigationBarBackgroundColor": "#ffffff",
+				"navigationBarTextStyle": "black",
+				"backgroundColor": "#f8f9fa"
+			}
+		},
+		{
+			"path" : "pages/user/profile",
+			"style" : 
+			{
+				"navigationBarTitleText" : "个人资料"
+			}
+		},
+		{
+			"path" : "pages/party/create",
+			"style" : 
+			{
+				"navigationBarTitleText" : "创建活动"
+			}
+		},
+		{
+			"path" : "pages/party/detail",
+			"style" : 
+			{
+				"navigationBarTitleText" : "活动详情"
+			}
+		},
+		{
+			"path" : "pages/party/edit",
+			"style" : 
+			{
+				"navigationBarTitleText" : "编辑活动"
+			}
+		},
+		{
+			"path" : "pages/party/participant",
+			"style" : 
+			{
+				"navigationBarTitleText" : "搭子管理"
+			}
+		},{
+			"path" : "pages/party/consume",
+			"style" : 
+			{
+				"navigationBarTitleText" : "消费记录"
+			}
+		},{
+			"path" : "pages/party/split",
+			"style" : 
+			{
+				"navigationBarTitleText" : "分账明细"
+			}
+		},{
+			"path" : "pages/party/itinerary",
+			"style" : 
+			{
+				"navigationBarTitleText" : "行程规划"
+			}
+		},
+		{
+			"path" : "pages/party/find",
+			"style" : {
+				"navigationBarTitleText" : "找搭子",
+				"navigationBarBackgroundColor": "#ffffff",
+				"navigationBarTextStyle": "black",
+				"backgroundColor": "#f8f9fa",
+				"enablePullDownRefresh": true,
+				"onReachBottomDistance": 50
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "爱搭子",
+		"navigationBarBackgroundColor": "#ffffff",
+		"backgroundColor": "#f8f9fa",
+		"backgroundTextStyle": "light",
+		"enablePullDownRefresh": false,
+		"onReachBottomDistance": 50,
+		"navigationStyle": "default",
+		"navigationBarShadow": {
+			"colorType": 1
+		}
+	},
+	"uniIdRouter": {},
+	"tabBar": {
+		"color": "#8a8a8a",
+		"selectedColor": "#667eea",
+		"borderStyle": "white",
+		"backgroundColor": "#ffffff",
+		"list": [{
+				"pagePath": "pages/index/index",
+				"iconPath": "static/tabbar/home.png",
+				"selectedIconPath": "static/tabbar/home.png",
+				"text": "我的活动"
+			}, {
+				"pagePath": "pages/party/find",
+				"iconPath": "static/tabbar/find.png",
+				"selectedIconPath": "static/tabbar/find.png",
+				"text": "找搭子"
+			}, {
+				"pagePath": "pages/user/user",
+				"iconPath": "static/tabbar/user.png",
+				"selectedIconPath": "static/tabbar/user.png",
+				"text": "个人中心"
+			}
+		]
+	}
+}

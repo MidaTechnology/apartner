@@ -1,0 +1,70 @@
+version: "3"
+
+services:
+  # # redis
+  # redis:
+  #   image: redis:6.2.5-alpine
+  #   container_name: ap-redis
+  #   environment:
+  #     TZ: UTC
+  #   ports:
+  #     - 63791:6379
+  #   volumes:
+  #     - ./data/redis/data:/data
+  #   hostname: redis.ap.local
+  #   restart: always
+
+  # # mysql
+  # mysql:
+  #   image: mysql/mysql-server:8.0.32
+  #   container_name: ap-mysql
+  #   environment:
+  #     TZ: UTC
+  #     MYSQL_ROOT_PASSWORD: 123456
+  #     MYSQL_ROOT_HOST: "%"
+  #   ports:
+  #     - 33061:3306
+  #   volumes:
+  #     # 数据挂载
+  #     - ./data/mysql/data:/var/lib/mysql
+  #     # 日志
+  #   command:
+  #     --default-authentication-plugin=mysql_native_password
+  #     --character-set-server=utf8mb4
+  #     --collation-server=utf8mb4_general_ci
+  #     --explicit_defaults_for_timestamp=true
+  #     --lower_case_table_names=1
+  #   hostname: mysql.ap.local
+  #   restart: always
+
+  # nginx
+  nginx:
+    image: nginx:1.21.6-alpine
+    container_name: ap-nginx
+    ports:
+      - 9000:80
+      - 443:443
+    volumes:
+      - ../.:/app
+      - ./etc/nginx/conf.d/default.conf:/etc/nginx/conf.d/default.conf
+      - ./etc/nginx/cert:/cert
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: always
+
+  # whisper-webservice
+  whisper-webservice:
+    image: onerahmet/openai-whisper-asr-webservice:latest
+    container_name: ap-whisper-webservice
+    environment:
+      # ASR_ENGINE: openai_whisper
+      # ASR_MODEL: large-v3
+      ASR_MODEL: base
+      ASR_DEVICE: cpu
+      ASR_MODEL_PATH: /data/whisper
+    ports:
+      - 9002:9000
+    volumes:
+      - $PWD/data/whisper:/data/whisper
+    hostname: whisper.ap.local
+    restart: always

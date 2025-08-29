@@ -1,0 +1,146 @@
+syntax = "v1"
+
+info (
+	title:   "A Partner API"
+	desc:    "A Partner Json-RPC API"
+	version: "v1"
+)
+
+import "api/session.api"
+import "api/user.api"
+import "api/party.api"
+
+@server (
+	prefix:   v1
+	group:    ping
+	timeout:  10s
+	maxBytes: 1024
+)
+service api {
+	@doc "健康检查"
+	@handler ping
+	get /ping
+// @doc "获取文件"
+// @handler file
+// get /file
+}
+
+@server (
+	prefix:   v1
+	group:    session
+	timeout:  10s
+	maxBytes: 1024
+)
+service api {
+	@doc "用户注册/登录"
+	@handler sessionLogin
+	post /session/login (SessionLoginReq) returns (SessionLoginResp)
+}
+
+@server (
+	prefix:     v1
+	group:      user
+	middleware: AuthMiddleware
+	timeout:    10s
+	maxBytes:   4096
+)
+service api {
+	@doc "用户信息"
+	@handler user
+	get /user (UserReq) returns (UserResp)
+
+	@doc "更新用户信息"
+	@handler updateUser
+	post /user (UpdateUserReq) returns (UpdateUserResp)
+}
+
+@server (
+	prefix:     v1
+	group:      user
+	middleware: AuthMiddleware
+	timeout:    30s
+	maxBytes:   20971520
+)
+service api {
+	@doc "上传用户文件"
+	@handler uploadUserFile
+	post /user/upload (UploadUserFileReq) returns (UploadUserFileResp)
+
+	@doc "上传用户录音"
+	@handler whisper
+	post /user/whisper (WhisperReq) returns (WhisperResp)
+}
+
+@server (
+	prefix:     v1
+	group:      party
+	middleware: AuthMiddleware
+	timeout:    30s
+	maxBytes:   1048576
+)
+service api {
+	@doc "活动信息"
+	@handler party
+	get /party/:id (PartyReq) returns (PartyResp)
+
+	@doc "创建活动"
+	@handler createParty
+	post /party (CreatePartyReq) returns (CreatePartyResp)
+
+	@doc "更新活动"
+	@handler updateParty
+	post /party/:id (UpdatePartyReq) returns (UpdatePartyResp)
+
+	@doc "删除活动"
+	@handler deleteParty
+	post /party/:id/delete (DeletePartyReq) returns (DeletePartyResp)
+
+	@doc "加入活动"
+	@handler joinParty
+	post /party/:id/join (JoinPartyReq) returns (JoinPartyResp)
+
+	@doc "离开活动"
+	@handler leaveParty
+	post /party/:id/leave (LeavePartyReq) returns (LeavePartyResp)
+
+	@doc "活动列表"
+	@handler partyList
+	get /party_list (PartyListReq) returns (PartyListResp)
+
+	@doc "寻找活动"
+	@handler findParty
+	get /find_party (FindPartyReq) returns (FindPartyResp)
+
+	@doc "添加(虚拟)参与者"
+	@handler addParticipant
+	post /party/:id/participant (AddParticipantReq) returns (AddParticipantResp)
+
+	@doc "删除(虚拟)参与者"
+	@handler removeParticipant
+	post /party/:id/participant/:participant_id/delete (RemoveParticipantReq) returns (RemoveParticipantResp)
+
+	@doc "添加记账信息"
+	@handler addConsume
+	post /party/:id/consume (AddConsumeReq) returns (AddConsumeResp)
+
+	@doc "删除记账信息"
+	@handler removeConsume
+	post /party/:id/consume/:consume_id/delete (RemoveConsumeReq) returns (RemoveConsumeResp)
+
+	@doc "添加图片"
+	@handler addImage
+	post /party/:id/image (AddImageReq) returns (AddImageResp)
+
+	@doc "AI速记"
+	@handler aiNoteTaking
+	post /party/:id/ai_note (AINoteReq) returns (AINoteResp)
+
+	@doc "查询行程单"
+	@handler getItinerary
+	get /party/:id/itinerary (GetItineraryReq) returns (GetItineraryResp)
+
+	@doc "AI行程规划"
+	@handler aiItinerary
+	post /party/:id/ai_itinerary (AIItineraryReq) returns (AIItineraryResp)
+}
+

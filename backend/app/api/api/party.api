@@ -1,0 +1,160 @@
+syntax = "v1"
+
+import "user.api"
+
+type PartyParticipant {
+    Id int64  `json:"id"`
+    PartyId int64  `json:"party_id"`
+    Name   string `json:"name"`
+    Avatar string `json:"avatar"`
+    UserId int64  `json:"user_id"`
+    User *User `json:"user"`
+    CreatedAt int64 `json:"created_at"`
+}
+type PartyConsume {
+    Id int64 `json:"id"`
+    PartyId int64  `json:"party_id"`
+    ParticipantId int64  `json:"participant_id"`
+    Title string `json:"title"`
+    ConsumeType int64 `json:"consume_type"`
+    Amount float64 `json:"amount"`
+    SplitParticipantIds []int64 `json:"split_participant_ids"`
+    Remark string `json:"remark, optional"`
+}
+type PartyItineraryItem {
+    Title string `json:"title"`
+    Description string `json:"description"`
+    Remark string `json:"remark"`
+    StartTime int64 `json:"start_time"`
+    EndTime int64 `json:"end_time"`
+}
+type Party {
+    Id int64 `json:"id"`
+    OwnerId int64 `json:"owner_id"`
+    Name string `json:"name"`
+    Description string `json:"description"`
+    Banner string `json:"banner"`
+    StartTime int64 `json:"start_time"`
+    EndTime int64 `json:"end_time"`
+    Notification string `json:"notification"`
+    OpenRecruitment bool `json:"open_recruitment"`
+    Participants []*PartyParticipant `json:"participants"`
+    Consumes []*PartyConsume `json:"consumes"`
+    ConsumeTotal float64 `json:"consume_total"`
+    ConsumeUserTotals map[int64]float64 `json:"consume_user_totals"`
+    ConsumeUserDeduct map[int64]float64 `json:"consume_user_deduct"`
+    Images []string `json:"images"`
+    CreatedAt int64 `json:"created_at"`
+    UpdatedAt int64 `json:"updated_at"`
+    Owner *User `json:"owner"`
+}
+
+type PartyReq {
+    Id int64 `path:"id"`
+}
+
+type PartyResp {
+    Party *Party `json:"party"`
+}
+
+type CreatePartyReq {
+    Name string `json:"name"`
+    Description string `json:"description, optional"`
+    Banner string `json:"banner, optional"`
+    StartTime int64 `json:"start_time"`
+    EndTime int64 `json:"end_time"`
+}
+
+type CreatePartyResp {
+    Party *Party `json:"party"`
+}
+
+type UpdatePartyReq {
+    Id int64 `path:"id"`
+    Name *string `json:"name, optional"`
+    Description *string `json:"description, optional"`
+    Banner *string `json:"banner, optional"`
+    StartTime *int64 `json:"start_time, optional"`
+    EndTime *int64 `json:"end_time, optional"`
+    Notification *string `json:"notification, optional"`
+    OpenRecruitment *bool `json:"open_recruitment, optional"`
+}
+type UpdatePartyResp {
+    Party *Party `json:"party"`
+}
+type DeletePartyReq {
+    Id int64 `path:"id"`
+}
+type DeletePartyResp {}
+
+type JoinPartyReq {
+    Id int64 `path:"id"`
+}
+type JoinPartyResp {}
+
+type LeavePartyReq {
+    Id int64 `path:"id"`
+}
+type LeavePartyResp {}
+
+type PartyListReq {}
+type PartyListResp {
+    Parties []*Party `json:"parties"`
+}
+type FindPartyReq {
+    Keyword string `json:"keyword,optional"`
+}
+type FindPartyResp {
+    Parties []*Party `json:"parties"`
+}
+type AddParticipantReq {
+    Id int64 `path:"id"`
+    Name string `json:"name"`
+}
+type AddParticipantResp {
+    Participant *PartyParticipant `json:"participant"`
+}
+type RemoveParticipantReq {
+    Id int64 `path:"id"`
+    ParticipantId int64 `path:"participant_id"`
+}
+type RemoveParticipantResp {}
+type AddConsumeReq {
+    Id int64 `path:"id"`
+    Title string `json:"title"`
+    ConsumeType int64 `json:"consume_type"`
+    Amount float64 `json:"amount"`
+    SplitParticipantIds []int64 `json:"split_participant_ids,optional"`
+    Remark string `json:"remark, optional"`
+}
+type AddConsumeResp {
+}
+type RemoveConsumeReq {
+    Id int64 `path:"id"`
+    ConsumeId int64 `path:"consume_id"`
+}
+type RemoveConsumeResp {
+}
+type AddImageReq {
+    Id int64 `path:"id"`
+    Image string `json:"image"`
+}
+type AddImageResp {
+    Image string `json:"image"`
+}
+type AINoteReq {
+    Id int64 `path:"id"`
+    Text string `json:"text"`
+}
+type AINoteResp {}
+type GetItineraryReq {
+    Id int64 `path:"id"`
+}
+type GetItineraryResp {
+    Itinerary []*PartyItineraryItem `json:"itinerary"`
+}
+type AIItineraryReq {
+    Id int64 `path:"id"`
+    Text string `json:"text"`
+}
+type AIItineraryResp {}
